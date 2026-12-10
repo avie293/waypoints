@@ -1,7 +1,6 @@
 package cc.avie.waypoints.mixin;
 
 import cc.avie.waypoints.render.LocatorBarRenderer;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
@@ -14,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LocatorBar.class)
 public abstract class LocatorBarMixin implements ContextualBar {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void avieswaypoints$render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo info) {
+	private void avieswaypoints$render(GuiGraphicsExtractor graphics, CallbackInfo info) {
 		if (LocatorBarRenderer.active()) {
-			LocatorBarRenderer.render(graphics, deltaTracker, this.top(Minecraft.getInstance().getWindow()));
+			LocatorBarRenderer.render(graphics, this.top(Minecraft.getInstance().getWindow()));
 			info.cancel();
 		}
 	}

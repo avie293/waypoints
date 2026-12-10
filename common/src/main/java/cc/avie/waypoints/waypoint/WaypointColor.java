@@ -1,7 +1,5 @@
 package cc.avie.waypoints.waypoint;
 
-import net.minecraft.world.item.DyeColor;
-
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class WaypointColor {
@@ -13,8 +11,7 @@ public final class WaypointColor {
 	private static final int[] RGB = {
 		0x000000, 0x0000AA, 0x00AA00, 0x00AAAA, 0xAA0000, 0xAA00AA, 0xFFAA00, 0xAAAAAA,
 		0x555555, 0x5555FF, 0x55FF55, 0x55FFFF, 0xFF0000, 0xFF55FF, 0xFFFF55, 0xFFFFFF,
-		DyeColor.MAGENTA.getTextColor(), DyeColor.LIGHT_BLUE.getTextColor(), DyeColor.LIME.getTextColor(),
-		DyeColor.PINK.getTextColor(), DyeColor.BROWN.getTextColor()
+		0xFF00FF, 0x9AC0CD, 0xBFFF00, 0xFF69B4, 0x8B4513
 	};
 
 	public static final int COUNT = RGB.length;
