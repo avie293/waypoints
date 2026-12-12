@@ -196,8 +196,8 @@ public class WaypointEditScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int left = this.width / 2 - 100;
 		int top = this.height / 2 - 90;
 		int labelColor = 0xFFA0A0A0;

@@ -27,10 +27,10 @@ public class ColorSwatch extends AbstractButton {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		int x = this.getX();
 		int y = this.getY();
-		int border = this.selected.getAsBoolean() ? 0xFFFFFFFF : this.isHoveredOrFocused() ? 0xFFA0A0A0 : 0xFF303030;
+		int border = this.selected.getAsBoolean() ? 0xFFFFFFFF : this.isHighlighted() ? 0xFFA0A0A0 : 0xFF303030;
 		graphics.fill(x - 1, y - 1, x + this.width + 1, y + this.height + 1, border);
 		graphics.fill(x, y, x + this.width, y + this.height, WaypointColor.argb(this.colorIndex));
 	}

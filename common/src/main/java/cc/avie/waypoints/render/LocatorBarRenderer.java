@@ -4,12 +4,11 @@ import cc.avie.waypoints.config.WaypointsConfig;
 import cc.avie.waypoints.waypoint.Waypoint;
 import cc.avie.waypoints.waypoint.WaypointColor;
 import cc.avie.waypoints.waypoint.WaypointStore;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.Identifier;
@@ -53,14 +52,14 @@ public final class LocatorBarRenderer {
 		return active() && WaypointsConfig.WAYPOINTS_ON_BAR.get() && WaypointStore.current().stream().anyMatch(waypoint -> waypoint.visible);
 	}
 
-	public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, int top) {
+	public static void render(GuiGraphicsExtractor graphics, int top) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Entity cameraEntity = minecraft.getCameraEntity();
 		if (cameraEntity == null || minecraft.player == null) {
 			return;
 		}
 		Level level = cameraEntity.level();
-		PartialTickSupplier partialTick = entity -> deltaTracker.getGameTimeDeltaPartialTick(!level.tickRateManager().isEntityFrozen(entity));
+		PartialTickSupplier partialTick = entity -> graphics.deltaTracker().getGameTimeDeltaPartialTick(!level.tickRateManager().isEntityFrozen(entity));
 		List<Marker> markers = new ArrayList<>();
 
 		if (WaypointsConfig.WAYPOINTS_ON_BAR.get()) {
@@ -91,7 +90,7 @@ public final class LocatorBarRenderer {
 				uuid -> ARGB.setBrightness(ARGB.color(255, uuid.hashCode()), 0.9F),
 				name -> ARGB.setBrightness(ARGB.color(255, name.hashCode()), 0.9F)));
 			PlayerInfo player = tracked.id().left().map(uuid -> minecraft.player.connection.getPlayerInfo(uuid)).orElse(null);
-			float alpha = 1.0F - (1.0F - FAR_HEAD_ALPHA) * Mth.clamp((distance - style.nearDistance()) / (float) (style.farDistance() - style.nearDistance()), 0.0F, 1.0F);
+			float alpha = 1.0F - (1.0F - FAR_HEAD_ALPHA) * Math.clamp((distance - style.nearDistance()) / (float) (style.farDistance() - style.nearDistance()), 0.0F, 1.0F);
 			String name = player != null ? player.getProfile().name() : "";
 			add(markers, minecraft, level, tracked, partialTick, distance, color, style.sprite(distance), player, alpha, name);
 		});
@@ -130,13 +129,13 @@ public final class LocatorBarRenderer {
 			graphics.fill(headX - 1, headY - 1, headX + HEAD_SIZE + 1, headY + HEAD_SIZE + 1, ARGB.color(alpha, marker.color()));
 			PlayerFaceExtractor.extractRenderState(graphics, marker.player().getSkin(), headX, headY, HEAD_SIZE, ARGB.color(alpha, 0xFFFFFF));
 		} else {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, marker.dot(), x, top - 2, DOT_SIZE, DOT_SIZE, marker.color());
+			graphics.blitSprite(GuiPipeline.TEXTURED, marker.dot(), x, top - 2, DOT_SIZE, DOT_SIZE, marker.color());
 		}
 
 		if (marker.pitch() == TrackedWaypoint.PitchDirection.UP) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW_UP, x + 1, top - (head ? 8 : 6), 7, 5);
+			graphics.blitSprite(GuiPipeline.TEXTURED, ARROW_UP, x + 1, top - (head ? 8 : 6), 7, 5);
 		} else if (marker.pitch() == TrackedWaypoint.PitchDirection.DOWN) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW_DOWN, x + 1, top + (head ? 8 : 6), 7, 5);
+			graphics.blitSprite(GuiPipeline.TEXTURED, ARROW_DOWN, x + 1, top + (head ? 8 : 6), 7, 5);
 		}
 	}
 

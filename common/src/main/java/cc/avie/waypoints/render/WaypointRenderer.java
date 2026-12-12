@@ -5,7 +5,6 @@ import cc.avie.waypoints.config.WaypointsConfig;
 import cc.avie.waypoints.waypoint.Waypoint;
 import cc.avie.waypoints.waypoint.WaypointColor;
 import cc.avie.waypoints.waypoint.WaypointStore;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -29,7 +28,7 @@ public final class WaypointRenderer {
 	private record Visible(Waypoint waypoint, double screenX, double screenY, double distance, double depth) {
 	}
 
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
 		if (!WaypointsConfig.ENABLED.get() || player == null || minecraft.level == null) {
@@ -44,7 +43,7 @@ public final class WaypointRenderer {
 		int width = window.getWidth();
 		int height = window.getHeight();
 		WorldProjection projection = WorldProjection.current(minecraft);
-		float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+		float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
 		Vec3 playerPos = player.getPosition(partialTick);
 		int maxDistance = WaypointsConfig.MAX_DISTANCE.get();
 

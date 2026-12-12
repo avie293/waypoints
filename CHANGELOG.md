@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 3.0.0 - 2026-12-10
+
+|         | Fabric | NeoForge |
+|---------|--------|----------|
+| 26.4    | Yes    | Yes      |
+
+### Changed
+- Updated to Minecraft 26.4
+- TabbyLib 3.0.0 or newer is now required
+
 ## 2.0.0 - 2026-11-14
 
 |         | Fabric | NeoForge |
