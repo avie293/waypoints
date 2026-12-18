@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- TabbyLib is no longer required, the settings screen is now part of the mod
+- Redesigned the settings screen with the sections on the left and their settings on the right
+- Moved the settings file to `config/avies-waypoints.json`, existing settings are kept
+
 ## 3.0.0 - 2026-12-10
 
 |         | Fabric | NeoForge |

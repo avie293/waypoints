@@ -28,10 +28,3 @@ type = "required"
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "CLIENT"
-
-[[dependencies.${neoforge_mod_id}]]
-modId = "tabbylib"
-type = "required"
-versionRange = "[${tabbylib_version},)"
-ordering = "AFTER"
-side = "CLIENT"

@@ -21,7 +21,7 @@ public class AviesWaypointsFabric implements ClientModInitializer {
 	public void onInitializeClient() {
 		KeyMapping.Category.register(Keybinds.CATEGORY.id());
 		Keybinds.ALL.forEach(KeyMappingHelper::registerKeyMapping);
-		AviesWaypoints.init(AviesWaypoints.MOD_ID);
+		AviesWaypoints.init();
 
 		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, playerChatMessage, sender, boundChatType, timeStamp) ->
 			ChatShareHandler.handle(message, sender != null ? sender.name() : null));

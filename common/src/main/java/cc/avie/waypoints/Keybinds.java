@@ -1,8 +1,8 @@
 package cc.avie.waypoints;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import cc.avie.tabbylib.api.TabbyLibApi;
 import cc.avie.waypoints.config.WaypointsConfig;
+import cc.avie.waypoints.gui.ConfigScreen;
 import cc.avie.waypoints.gui.WaypointEditScreen;
 import cc.avie.waypoints.gui.WaypointListScreen;
 import net.minecraft.client.KeyMapping;
@@ -36,10 +36,12 @@ public final class Keybinds {
 		}
 		while (TOGGLE.consumeClick()) {
 			WaypointsConfig.ENABLED.set(!WaypointsConfig.ENABLED.get());
-			WaypointsConfig.CONFIG.save();
+			WaypointsConfig.save();
 		}
 		while (CONFIG.consumeClick()) {
-			TabbyLibApi.openScreen(WaypointsConfig.CONFIG.getModId());
+			if (minecraft.player != null && minecraft.gui.screen() == null) {
+				minecraft.gui.setScreen(new ConfigScreen(null));
+			}
 		}
 	}
 }
