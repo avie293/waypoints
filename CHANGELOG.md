@@ -2,10 +2,21 @@
 
 ## Unreleased
 
+## 3.1.0 - 2026-12-18
+
+|         | Fabric | NeoForge |
+|---------|--------|----------|
+| 26.4.1  | Yes    | Yes      |
+| 26.4    | Yes    | Yes      |
+
 ### Changed
 - TabbyLib is no longer required, the settings screen is now part of the mod
 - Redesigned the settings screen with the sections on the left and their settings on the right
 - Moved the settings file to `config/avies-waypoints.json`, existing settings are kept
+- NeoForge 26.4.0.6-beta or newer is now required
+
+### Fixed
+- Fixed the mod not loading on NeoForge 26.4.0.6-beta and newer
 
 ## 3.0.0 - 2026-12-10
 
