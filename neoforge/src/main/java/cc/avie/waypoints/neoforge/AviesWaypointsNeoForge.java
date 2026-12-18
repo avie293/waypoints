@@ -2,6 +2,7 @@ package cc.avie.waypoints.neoforge;
 
 import cc.avie.waypoints.AviesWaypoints;
 import cc.avie.waypoints.Keybinds;
+import cc.avie.waypoints.gui.ConfigScreen;
 import cc.avie.waypoints.render.WaypointRenderer;
 import cc.avie.waypoints.share.ChatShareHandler;
 import cc.avie.waypoints.waypoint.WaypointStore;
@@ -16,9 +17,10 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import org.jspecify.annotations.Nullable;
@@ -26,8 +28,8 @@ import org.jspecify.annotations.Nullable;
 @Mod(value = "avies_waypoints", dist = Dist.CLIENT)
 public class AviesWaypointsNeoForge {
 	public AviesWaypointsNeoForge(IEventBus modBus, ModContainer container) {
-		// NeoForge mod ids can't contain "-", TabbyLib needs the id of the mod on this loader
-		AviesWaypoints.init(container.getModId());
+		AviesWaypoints.init();
+		container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new ConfigScreen(parent));
 
 		modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
 			event.registerCategory(Keybinds.CATEGORY);
@@ -35,8 +37,8 @@ public class AviesWaypointsNeoForge {
 		});
 
 		WaypointRenderer renderer = new WaypointRenderer();
-		modBus.addListener(RegisterGuiLayersEvent.class, event ->
-			event.registerBelow(VanillaGuiLayers.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
+		modBus.addListener(RegisterHudLayersEvent.class, event ->
+			event.registerBelow(VanillaHudLayers.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
 
 		NeoForge.EVENT_BUS.addListener(ClientChatReceivedEvent.class, AviesWaypointsNeoForge::onChat);
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> AviesWaypoints.tick(Minecraft.getInstance()));

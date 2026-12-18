@@ -9,8 +9,6 @@ neoForge {
 }
 
 dependencies {
-	// The API of TabbyLib without the loader specific parts
-	compileOnly "cc.avie.tabbylib:tabbylib-common:${tabbylib_version}"
 	compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
 	compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 }

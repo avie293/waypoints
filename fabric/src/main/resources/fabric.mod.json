@@ -18,6 +18,9 @@
 	"entrypoints": {
 		"client": [
 			"cc.avie.waypoints.fabric.AviesWaypointsFabric"
+		],
+		"modmenu": [
+			"cc.avie.waypoints.fabric.ModMenuIntegration"
 		]
 	},
 	"mixins": [
@@ -27,8 +30,7 @@
 		"fabricloader": ">=${loader_version}",
 		"minecraft": "~26.4",
 		"java": ">=25",
-		"fabric-api": "*",
-		"tabbylib": ">=${tabbylib_version}"
+		"fabric-api": "*"
 	},
 	"custom": {
 		"modmenu": {

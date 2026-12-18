@@ -3,8 +3,8 @@ package cc.avie.waypoints;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import cc.avie.tabbylib.api.TabbyLibApi;
 import cc.avie.waypoints.config.WaypointsConfig;
+import cc.avie.waypoints.gui.ConfigScreen;
 import cc.avie.waypoints.gui.WaypointListScreen;
 import cc.avie.waypoints.share.ChatShareHandler;
 import cc.avie.waypoints.waypoint.DeathWaypoints;
@@ -25,9 +25,8 @@ public final class AviesWaypoints {
 	private AviesWaypoints() {
 	}
 
-	/** {@code modId} is the id of the mod on the current loader. */
-	public static void init(String modId) {
-		WaypointsConfig.init(modId);
+	public static void init() {
+		WaypointsConfig.load();
 	}
 
 	public static void tick(Minecraft minecraft) {
@@ -44,7 +43,8 @@ public final class AviesWaypoints {
 				return 1;
 			})
 			.then(LiteralArgumentBuilder.<S>literal("config").executes(context -> {
-				TabbyLibApi.openScreen(WaypointsConfig.CONFIG.getModId());
+				Minecraft minecraft = Minecraft.getInstance();
+				minecraft.execute(() -> minecraft.gui.setScreen(new ConfigScreen(null)));
 				return 1;
 			}))
 			.then(LiteralArgumentBuilder.<S>literal("add_shared")

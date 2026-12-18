@@ -1,7 +1,5 @@
 package cc.avie.waypoints.gui;
 
-import cc.avie.tabbylib.api.TabbyLibApi;
-import cc.avie.waypoints.config.WaypointsConfig;
 import cc.avie.waypoints.render.WaypointRenderer;
 import cc.avie.waypoints.share.ChatShareHandler;
 import cc.avie.waypoints.waypoint.Waypoint;
@@ -64,7 +62,7 @@ public class WaypointListScreen extends Screen {
 			.bounds(6, 6, 90, 20).build());
 		this.dimensionButton = this.addRenderableWidget(Button.builder(Component.empty(), button -> this.nextDimension())
 			.bounds(center - 100, 6, 200, 20).build());
-		this.addRenderableWidget(Button.builder(Component.translatable("avies-waypoints.list.config"), button -> TabbyLibApi.openScreen(WaypointsConfig.CONFIG.getModId()))
+		this.addRenderableWidget(Button.builder(Component.translatable("avies-waypoints.list.config"), button -> this.minecraft.gui.setScreen(new ConfigScreen(this)))
 			.bounds(this.width - 66, 6, 60, 20).build());
 
 		int bottom = this.height - 54;

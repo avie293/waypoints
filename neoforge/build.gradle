@@ -18,7 +18,3 @@ neoForge {
 		}
 	}
 }
-
-dependencies {
-	implementation "cc.avie.tabbylib:tabbylib-neoforge:${tabbylib_version}"
-}
