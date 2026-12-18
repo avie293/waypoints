@@ -239,17 +239,26 @@ public final class WaypointStore {
 			migrateOldFile(minecraft);
 			return;
 		}
+		WAYPOINTS.putAll(readFiles(folder));
+	}
+
+	private static Map<String, List<Waypoint>> readFiles(Path folder) {
+		Map<String, List<Waypoint>> waypoints = new LinkedHashMap<>();
+		if (!Files.isDirectory(folder)) {
+			return waypoints;
+		}
 		try (Stream<Path> files = Files.list(folder)) {
 			for (Path file : files.filter(path -> path.getFileName().toString().endsWith(".json")).toList()) {
 				String name = file.getFileName().toString();
 				String dimension = dimensionOfFile(name.substring(0, name.length() - ".json".length()));
 				if (dimension != null) {
-					loadFile(file, dimension);
+					loadFile(file, dimension, waypoints);
 				}
 			}
 		} catch (IOException e) {
 			AviesWaypoints.LOGGER.error("Could not read waypoints in {}", folder, e);
 		}
+		return waypoints;
 	}
 
 	private static boolean hasWaypointFiles(Path folder) {
@@ -260,10 +269,10 @@ public final class WaypointStore {
 		}
 	}
 
-	private static void loadFile(Path file, String dimension) {
+	private static void loadFile(Path file, String dimension, Map<String, List<Waypoint>> waypoints) {
 		try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 			List<Waypoint> list = GSON.fromJson(reader, LIST_TYPE);
-			WAYPOINTS.put(dimension, fix(list));
+			waypoints.put(dimension, fix(list));
 		} catch (Exception e) {
 			AviesWaypoints.LOGGER.error("Could not read waypoints {}, a backup is created", file, e);
 			try {
@@ -273,7 +282,7 @@ public final class WaypointStore {
 		}
 	}
 
-	private static List<Waypoint> fix(@Nullable List<Waypoint> loaded) {
+	static List<Waypoint> fix(@Nullable List<Waypoint> loaded) {
 		List<Waypoint> list = loaded == null ? new ArrayList<>() : new ArrayList<>(loaded);
 		list.removeIf(waypoint -> waypoint == null || waypoint.name == null);
 		for (Waypoint waypoint : list) {
@@ -339,9 +348,12 @@ public final class WaypointStore {
 		if (worldKey == null) {
 			return false;
 		}
-		Path folder = folder();
+		return writeFiles(folder(), WAYPOINTS);
+	}
+
+	private static boolean writeFiles(Path folder, Map<String, List<Waypoint>> waypoints) {
 		boolean saved = true;
-		for (Map.Entry<String, List<Waypoint>> entry : WAYPOINTS.entrySet()) {
+		for (Map.Entry<String, List<Waypoint>> entry : waypoints.entrySet()) {
 			Path file = folder.resolve(fileName(entry.getKey()) + ".json");
 			try {
 				if (entry.getValue().isEmpty()) {
@@ -360,5 +372,47 @@ public final class WaypointStore {
 			}
 		}
 		return saved;
+	}
+
+	/** The waypoints of every world and server by their folder name. */
+	static Map<String, WaypointTransfer.World> readAllWorlds() {
+		save();
+		Map<String, WaypointTransfer.World> worlds = new LinkedHashMap<>();
+		if (!Files.isDirectory(ROOT)) {
+			return worlds;
+		}
+		try (Stream<Path> folders = Files.list(ROOT)) {
+			for (Path folder : folders.filter(Files::isDirectory).sorted().toList()) {
+				Map<String, List<Waypoint>> waypoints = readFiles(folder);
+				waypoints.values().removeIf(List::isEmpty);
+				if (!waypoints.isEmpty()) {
+					worlds.put(folder.getFileName().toString(), new WaypointTransfer.World(readId(folder.resolve(STORED_ID_FILE)), waypoints));
+				}
+			}
+		} catch (IOException e) {
+			AviesWaypoints.LOGGER.error("Could not list {}", ROOT, e);
+		}
+		return worlds;
+	}
+
+	/** Returns the number of added waypoints, or -1 if the instance has another world with the same name. */
+	static int importWorld(String name, WaypointTransfer.World world) throws IOException {
+		Path folder = ROOT.resolve(folderName(name));
+		Path idFile = folder.resolve(STORED_ID_FILE);
+		String storedId = readId(idFile);
+		if (storedId != null && world.id() != null && !storedId.equals(world.id())) {
+			return -1;
+		}
+		boolean open = worldKey != null && (folder.equals(folder()) || Files.exists(folder) && Files.exists(folder()) && Files.isSameFile(folder, folder()));
+		Map<String, List<Waypoint>> waypoints = open ? WAYPOINTS : readFiles(folder);
+		boolean isNew = !open && waypoints.isEmpty();
+		int added = WaypointMerger.merge(waypoints, world.dimensions());
+		if (added > 0 && !writeFiles(folder, waypoints)) {
+			throw new IOException("Could not save the waypoints in " + folder);
+		}
+		if (isNew && storedId == null && world.id() != null) {
+			writeId(idFile, world.id());
+		}
+		return added;
 	}
 }

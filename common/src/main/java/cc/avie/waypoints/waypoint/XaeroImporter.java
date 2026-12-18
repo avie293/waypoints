@@ -73,55 +73,16 @@ public final class XaeroImporter {
 			readContainer(container, found);
 		}
 
-		boolean hasLatestDeath = WaypointStore.all().values().stream()
-			.flatMap(List::stream)
-			.anyMatch(waypoint -> waypoint.type == Waypoint.Type.DEATH);
-		List<Waypoint> formerLatest = new ArrayList<>();
-		int added = 0;
-		for (Map.Entry<String, List<Waypoint>> entry : found.entrySet()) {
-			List<Waypoint> existing = WaypointStore.get(entry.getKey());
-			for (Waypoint waypoint : entry.getValue()) {
-				if (existing.stream().noneMatch(other -> same(other, waypoint))) {
-					if (waypoint.type == Waypoint.Type.DEATH) {
-						if (hasLatestDeath) {
-							waypoint.type = Waypoint.Type.OLD_DEATH;
-							formerLatest.add(waypoint);
-						}
-						hasLatestDeath = true;
-					}
-					existing.add(waypoint);
-					added++;
-				}
-			}
-		}
+		int added = WaypointMerger.merge(WaypointStore.all(), found);
 		if (added > 0) {
-			numberOldDeaths(formerLatest);
 			WaypointStore.save();
 		}
 		AviesWaypoints.LOGGER.info("Imported {} waypoints from Xaero's Minimap", added);
 		return added;
 	}
 
-	private static boolean same(Waypoint a, Waypoint b) {
+	private static boolean isDuplicate(Waypoint a, Waypoint b) {
 		return a.x == b.x && a.y == b.y && a.z == b.z && a.name.equals(b.name);
-	}
-
-	private static void numberOldDeaths(List<Waypoint> formerLatest) {
-		int next = WaypointStore.all().values().stream()
-			.flatMap(List::stream)
-			.mapToInt(waypoint -> waypoint.deathNumber)
-			.max().orElse(0) + 1;
-		List<Waypoint> unnumbered = new ArrayList<>(WaypointStore.all().values().stream()
-			.flatMap(List::stream)
-			.filter(waypoint -> waypoint.type == Waypoint.Type.OLD_DEATH && waypoint.deathNumber == 0)
-			.toList());
-		unnumbered.sort((a, b) -> Boolean.compare(formerLatest.contains(a), formerLatest.contains(b)));
-		for (Waypoint waypoint : unnumbered) {
-			waypoint.deathNumber = next++;
-			if (waypoint.autoName) {
-				waypoint.name = Component.translatable("avies-waypoints.death.old", waypoint.deathNumber).getString();
-			}
-		}
 	}
 
 	private static List<Path> containerFolders(Minecraft minecraft) {
@@ -218,7 +179,7 @@ public final class XaeroImporter {
 							Waypoint waypoint = parseLine(line);
 							if (waypoint != null) {
 								List<Waypoint> list = found.computeIfAbsent(dimension, d -> new ArrayList<>());
-								if (list.stream().noneMatch(other -> same(other, waypoint))) {
+								if (list.stream().noneMatch(other -> isDuplicate(other, waypoint))) {
 									list.add(waypoint);
 								}
 							}

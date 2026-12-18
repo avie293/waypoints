@@ -5,6 +5,8 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.Consumer;
+
 /** A row in the config screen. */
 public interface ConfigEntry {
 	String key();
@@ -22,8 +24,8 @@ public interface ConfigEntry {
 		return Language.getInstance().has(key) ? Component.translatable(key) : null;
 	}
 
-	/** A button that runs something instead of changing a setting. */
-	record Action(String key, Runnable action) implements ConfigEntry {
+	/** A button that runs something instead of changing a setting. The action passes its result to the consumer, possibly later. */
+	record Action(String key, Consumer<Consumer<Component>> action) implements ConfigEntry {
 	}
 
 	record Section(String key, ConfigEntry... entries) {

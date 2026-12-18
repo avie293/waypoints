@@ -2,14 +2,13 @@ package cc.avie.waypoints.config;
 
 import cc.avie.waypoints.AviesWaypoints;
 import cc.avie.waypoints.Keybinds;
+import cc.avie.waypoints.gui.TransferActions;
 import cc.avie.waypoints.platform.Platform;
-import cc.avie.waypoints.waypoint.XaeroImporter;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -47,8 +46,12 @@ public final class WaypointsConfig {
 
 	public static final List<ConfigEntry.Section> SECTIONS = List.of(
 		new ConfigEntry.Section("display", ENABLED, SHOW_DISTANCE, NAME_WITH_DISTANCE, SCALE, OPACITY, MAX_DISTANCE),
-		new ConfigEntry.Section("waypoints", DEATH_WAYPOINTS, KEEP_OLD_DEATHS, DETECT_SHARED, IMPORT_XAERO,
-			new ConfigEntry.Action("importXaeroNow", WaypointsConfig::importNow)),
+		new ConfigEntry.Section("waypoints", DEATH_WAYPOINTS, KEEP_OLD_DEATHS, DETECT_SHARED),
+		new ConfigEntry.Section("transfer",
+			new ConfigEntry.Action("exportWaypoints", TransferActions::exportWaypoints),
+			new ConfigEntry.Action("importWaypoints", TransferActions::importWaypoints),
+			IMPORT_XAERO,
+			new ConfigEntry.Action("importXaeroNow", TransferActions::importXaero)),
 		new ConfigEntry.Section("locatorBar", PLAYER_HEADS, WAYPOINTS_ON_BAR),
 		new ConfigEntry.Section("keys",
 			new KeyOption("keyAdd", Keybinds.ADD),
@@ -73,14 +76,6 @@ public final class WaypointsConfig {
 			}
 		}
 		return List.copyOf(options);
-	}
-
-	private static void importNow() {
-		Minecraft minecraft = Minecraft.getInstance();
-		Component message = minecraft.level == null
-			? Component.translatable("avies-waypoints.import.no_world")
-			: Component.translatable("avies-waypoints.import.done", XaeroImporter.importCurrentWorld(minecraft));
-		minecraft.gui.hud.getChat().addClientSystemMessage(message.copy().withStyle(ChatFormatting.GRAY));
 	}
 
 	private static Path file() {
