@@ -17,10 +17,10 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import org.jspecify.annotations.Nullable;
@@ -37,8 +37,8 @@ public class AviesWaypointsNeoForge {
 		});
 
 		WaypointRenderer renderer = new WaypointRenderer();
-		modBus.addListener(RegisterGuiLayersEvent.class, event ->
-			event.registerBelow(VanillaGuiLayers.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
+		modBus.addListener(RegisterHudLayersEvent.class, event ->
+			event.registerBelow(VanillaHudLayers.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
 
 		NeoForge.EVENT_BUS.addListener(ClientChatReceivedEvent.class, AviesWaypointsNeoForge::onChat);
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> AviesWaypoints.tick(Minecraft.getInstance()));
