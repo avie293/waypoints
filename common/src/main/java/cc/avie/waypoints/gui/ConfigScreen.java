@@ -24,6 +24,8 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
 
+import java.nio.file.Path;
+import java.util.List;
 import java.util.Locale;
 
 /** The sections on the left, the options of the selected section on the right. */
@@ -38,6 +40,7 @@ public class ConfigScreen extends Screen {
 	/** Otherwise the names and controls are too far apart on wide screens. */
 	private static final int MAX_WIDTH = 640;
 	private static final int STATUS_MILLIS = 3000;
+	private static final int RESULT_MILLIS = 8000;
 
 	private final @Nullable Screen parent;
 	private ConfigEntry.Section section = WaypointsConfig.SECTIONS.getFirst();
@@ -191,6 +194,19 @@ public class ConfigScreen extends Screen {
 		this.statusUntil = Util.getMillis() + STATUS_MILLIS;
 	}
 
+	/** Results of actions are longer and may arrive after a file dialog was closed. */
+	void showResult(Component result) {
+		this.status = result;
+		this.statusUntil = Util.getMillis() + RESULT_MILLIS;
+	}
+
+	@Override
+	public void onFilesDrop(List<Path> files) {
+		if (!files.isEmpty()) {
+			TransferActions.importFrom(files.getFirst(), this::showResult);
+		}
+	}
+
 	@Override
 	public void onClose() {
 		if (!WaypointsConfig.isDirty()) {
@@ -257,7 +273,20 @@ public class ConfigScreen extends Screen {
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, this.listX, TOP, this.listWidth, this.panelHeight);
 		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, this.contentX, TOP, this.contentWidth, this.panelHeight);
-		graphics.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFFFF);
+		if (this.status != null && Util.getMillis() >= this.statusUntil) {
+			this.status = null;
+		}
+		int statusX = this.status == null ? this.width : this.contentX + this.contentWidth - this.font.width(this.status);
+		if (statusX > (this.width + this.font.width(this.title)) / 2 + GAP) {
+			graphics.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFFFF);
+			if (this.status != null) {
+				graphics.text(this.font, this.status, statusX, 8, 0xFFFFFFFF, true);
+			}
+		} else {
+			// Too long to fit next to the title
+			FormattedCharSequence text = clip(this.font, this.status, this.width - MARGIN * 2);
+			graphics.text(this.font, text, (this.width - this.font.width(text)) / 2, 8, 0xFFFFFFFF, true);
+		}
 
 		Component heading = this.search.isBlank() ? this.section.name() : Component.translatable("avies-waypoints.config.search.results");
 		int headingWidth = this.contentWidth - this.searchBox.getWidth() - 20;
@@ -265,14 +294,6 @@ public class ConfigScreen extends Screen {
 		graphics.fill(this.contentX + 4, TOP + HEADER - 2, this.contentX + this.contentWidth - 4, TOP + HEADER - 1, 0x40FFFFFF);
 
 		super.extractRenderState(graphics);
-
-		if (this.status != null) {
-			if (Util.getMillis() < this.statusUntil) {
-				graphics.text(this.font, this.status, this.contentX + this.contentWidth - this.font.width(this.status), 8, 0xFFFFFFFF, true);
-			} else {
-				this.status = null;
-			}
-		}
 	}
 
 	static FormattedCharSequence clip(Font font, Component text, int width) {

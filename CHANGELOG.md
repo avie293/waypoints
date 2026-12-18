@@ -9,10 +9,14 @@
 | 26.4.1  | Yes    | Yes      |
 | 26.4    | Yes    | Yes      |
 
+### Added
+- Added an export and import of the waypoints of all worlds and servers to move them to another instance, found under "Import & Export" in the settings
+
 ### Changed
 - TabbyLib is no longer required, the settings screen is now part of the mod
 - Redesigned the settings screen with the sections on the left and their settings on the right
 - Moved the settings file to `config/avies-waypoints.json`, existing settings are kept
+- The result of importing waypoints from Xaero's Minimap with the button is now shown in the settings screen instead of the chat
 - NeoForge 26.4.0.6-beta or newer is now required
 
 ### Fixed

@@ -102,6 +102,16 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 		return conflicts;
 	}
 
+	private static List<FormattedCharSequence> entryTooltip(Font font, ConfigEntry entry) {
+		List<FormattedCharSequence> lines = new ArrayList<>();
+		lines.add(entry.name().getVisualOrderText());
+		Component tooltip = entry.tooltip();
+		if (tooltip != null) {
+			lines.addAll(font.split(tooltip.copy().withStyle(ChatFormatting.GRAY), TOOLTIP_WIDTH));
+		}
+		return lines;
+	}
+
 	abstract static class Row extends ContainerObjectSelectionList.Entry<Row> {
 		protected final List<AbstractWidget> widgets = new ArrayList<>();
 
@@ -234,12 +244,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 		}
 
 		private List<FormattedCharSequence> tooltip(Font font, boolean enabled) {
-			List<FormattedCharSequence> lines = new ArrayList<>();
-			lines.add(this.option.name().getVisualOrderText());
-			Component tooltip = this.option.tooltip();
-			if (tooltip != null) {
-				lines.addAll(font.split(tooltip.copy().withStyle(ChatFormatting.GRAY), TOOLTIP_WIDTH));
-			}
+			List<FormattedCharSequence> lines = entryTooltip(font, this.option);
 			if (!enabled) {
 				lines.addAll(font.split(Component.translatable("avies-waypoints.config.disabled").withStyle(ChatFormatting.DARK_GRAY), TOOLTIP_WIDTH));
 			}
@@ -283,7 +288,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 
 		ActionRow(ConfigEntry.Action action) {
 			this.action = action;
-			this.button = Button.builder(Component.translatable(action.translationKey() + ".button"), button -> action.action().run()).build();
+			this.button = Button.builder(Component.translatable(action.translationKey() + ".button"), button -> action.action().accept(ConfigOptionList.this.screen::showResult)).build();
 			this.widgets.add(this.button);
 		}
 
@@ -301,7 +306,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 			this.button.setRectangle(buttonWidth, 20, buttonX, top);
 			this.button.extractRenderState(graphics);
 			if (hovered && graphics.mouseX() < buttonX - 4) {
-				graphics.setTooltipForNextFrame(font, this.action.name(), graphics.mouseX(), graphics.mouseY());
+				graphics.setTooltipForNextFrame(font, entryTooltip(font, this.action), graphics.mouseX(), graphics.mouseY());
 			}
 		}
 	}

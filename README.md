@@ -8,6 +8,7 @@ Avies Waypoints shows your waypoints in the world with their distance and lets y
 - A waypoint list to edit, share, hide, show or delete waypoints, also several at once.
 - Sharing in chat with an Add button for shared waypoints, compatible with Xaero's Minimap in both directions.
 - A one-time import of your existing waypoints from Xaero's Minimap when you join a world.
+- Export and import of the waypoints of all worlds and servers with a single file, to move them to another instance.
 - Death waypoints: your last death is marked as "Latest Death", earlier ones are kept as "Old Death #1", "#2" and so on.
 - Optional player heads instead of colored dots on the locator bar above the hotbar, with your waypoints shown on it too.
 - Settings for when the distance and name are shown, size, opacity and maximum distance.
