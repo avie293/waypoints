@@ -2,6 +2,16 @@
 
 Simple waypoints shown in the world, shareable in chat.
 
+***
+
+<p align="center"><b>Available on</b><br>
+<a href="https://redirect.avie.cc/project/waypoints">CurseForge, Modrinth and GitHub</a></p>
+
+<p align="center"><b>Questions or ideas?</b><br>
+<a href="https://discord.gg/57TZ8BJvd9">Join my Discord</a></p>
+
+***
+
 Avies Waypoints shows your waypoints in the world with their distance and lets you share them with other players in chat. It is **client-side only** and works on any server **without the server needing the mod**. Features include:
 
 - Waypoints with a name, initials, coordinates and one of 21 colors, saved per world, server and dimension.
