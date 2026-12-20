@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 3.1.1+26.4 - 2026-12-21
+
+|         | Fabric | NeoForge |
+|---------|--------|----------|
+| 26.4.1  | Yes    | Yes      |
+| 26.4    | Yes    | Yes      |
+
+### Fixed
+- Fixed waypoints being drawn over the hotbar, chat, titles, the action bar and the rest of the HUD, they are now drawn behind it
+
 ## 3.1.0+26.4 - 2026-12-18
 
 |         | Fabric | NeoForge |

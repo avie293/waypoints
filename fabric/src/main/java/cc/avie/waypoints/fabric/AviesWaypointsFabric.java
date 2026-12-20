@@ -28,7 +28,8 @@ public class AviesWaypointsFabric implements ClientModInitializer {
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || ChatShareHandler.handle(message, null));
 
 		WaypointRenderer renderer = new WaypointRenderer();
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState);
+		// Below the rest of the HUD: hotbar, chat, titles and everything else is drawn over the waypoints
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, AviesWaypoints.id("waypoints"), renderer::extractRenderState);
 
 		ClientTickEvents.END_CLIENT_TICK.register(AviesWaypoints::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(minecraft -> WaypointStore.save());
