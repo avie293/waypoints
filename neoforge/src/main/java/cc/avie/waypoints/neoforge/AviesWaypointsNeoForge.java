@@ -37,8 +37,9 @@ public class AviesWaypointsNeoForge {
 		});
 
 		WaypointRenderer renderer = new WaypointRenderer();
+		// Below the rest of the HUD: hotbar, chat, titles and everything else is drawn over the waypoints
 		modBus.addListener(RegisterHudLayersEvent.class, event ->
-			event.registerBelow(VanillaHudLayers.CHAT, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
+			event.registerBelow(VanillaHudLayers.CROSSHAIR, AviesWaypoints.id("waypoints"), renderer::extractRenderState));
 
 		NeoForge.EVENT_BUS.addListener(ClientChatReceivedEvent.class, AviesWaypointsNeoForge::onChat);
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> AviesWaypoints.tick(Minecraft.getInstance()));
