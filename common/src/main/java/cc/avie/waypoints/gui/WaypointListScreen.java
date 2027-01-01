@@ -7,13 +7,13 @@ import cc.avie.waypoints.waypoint.WaypointColor;
 import cc.avie.waypoints.waypoint.WaypointStore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -257,8 +257,8 @@ public class WaypointListScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		super.extractRenderState(graphics, mouseX, mouseY, a);
 		if (this.list.children().isEmpty()) {
 			graphics.centeredText(this.font, Component.translatable("avies-waypoints.list.empty"), this.width / 2, this.height / 2 - 20, 0xFFA0A0A0);
 		}
@@ -314,7 +314,7 @@ public class WaypointListScreen extends Screen {
 			}
 
 			@Override
-			public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+			public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 				var font = WaypointListScreen.this.font;
 				int x = this.getContentX();
 				int y = this.getContentY();
@@ -322,11 +322,11 @@ public class WaypointListScreen extends Screen {
 				int textColor = this.waypoint.visible ? 0xFFFFFFFF : 0xFF808080;
 
 				boolean checked = WaypointListScreen.this.checked.contains(this.waypoint);
-				boolean checkboxHovered = this.isOverCheckbox(graphics.mouseX(), graphics.mouseY());
+				boolean checkboxHovered = this.isOverCheckbox(mouseX, mouseY);
 				Identifier sprite = checked
 					? checkboxHovered ? CHECKBOX_SELECTED_HIGHLIGHTED : CHECKBOX_SELECTED
 					: checkboxHovered ? CHECKBOX_HIGHLIGHTED : CHECKBOX;
-				graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y + 4, CHECKBOX_SIZE, CHECKBOX_SIZE);
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y + 4, CHECKBOX_SIZE, CHECKBOX_SIZE);
 				x += CHECKBOX_SIZE + 6;
 
 				int iconSize = 18;

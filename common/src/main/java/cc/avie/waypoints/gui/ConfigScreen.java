@@ -9,7 +9,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -17,6 +16,7 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -270,9 +270,9 @@ public class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, this.listX, TOP, this.listWidth, this.panelHeight);
-		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, this.contentX, TOP, this.contentWidth, this.panelHeight);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PANEL, this.listX, TOP, this.listWidth, this.panelHeight);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PANEL, this.contentX, TOP, this.contentWidth, this.panelHeight);
 		if (this.status != null && Util.getMillis() >= this.statusUntil) {
 			this.status = null;
 		}
@@ -293,7 +293,7 @@ public class ConfigScreen extends Screen {
 		graphics.text(this.font, clip(this.font, heading.copy().withStyle(ChatFormatting.BOLD), headingWidth), this.contentX + 7, TOP + 9, ACCENT, true);
 		graphics.fill(this.contentX + 4, TOP + HEADER - 2, this.contentX + this.contentWidth - 4, TOP + HEADER - 1, 0x40FFFFFF);
 
-		super.extractRenderState(graphics);
+		super.extractRenderState(graphics, mouseX, mouseY, a);
 	}
 
 	static FormattedCharSequence clip(Font font, Component text, int width) {

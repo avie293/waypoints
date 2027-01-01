@@ -207,7 +207,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 			Font font = ConfigOptionList.this.minecraft.font;
 			int left = this.getContentX();
 			int right = this.getContentRight();
@@ -235,11 +235,11 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 			}
 			this.resetButton.setPosition(right - RESET_WIDTH, top);
 			this.resetButton.active = enabled && !this.option.getPending().equals(this.option.getDefault());
-			this.control.extractRenderState(graphics);
-			this.resetButton.extractRenderState(graphics);
+			this.control.extractRenderState(graphics, mouseX, mouseY, a);
+			this.resetButton.extractRenderState(graphics, mouseX, mouseY, a);
 
-			if (hovered && graphics.mouseX() < controlX - 4) {
-				graphics.setTooltipForNextFrame(font, this.tooltip(font, enabled), graphics.mouseX(), graphics.mouseY());
+			if (hovered && mouseX < controlX - 4) {
+				graphics.setTooltipForNextFrame(font, this.tooltip(font, enabled), mouseX, mouseY);
 			}
 		}
 
@@ -293,7 +293,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 			Font font = ConfigOptionList.this.minecraft.font;
 			int left = this.getContentX();
 			int top = this.getY() + 2;
@@ -304,9 +304,9 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 			}
 			graphics.text(font, ConfigScreen.clip(font, this.action.name(), buttonX - left - 8), left + 4, top + 6, 0xFFFFFFFF, true);
 			this.button.setRectangle(buttonWidth, 20, buttonX, top);
-			this.button.extractRenderState(graphics);
-			if (hovered && graphics.mouseX() < buttonX - 4) {
-				graphics.setTooltipForNextFrame(font, entryTooltip(font, this.action), graphics.mouseX(), graphics.mouseY());
+			this.button.extractRenderState(graphics, mouseX, mouseY, a);
+			if (hovered && mouseX < buttonX - 4) {
+				graphics.setTooltipForNextFrame(font, entryTooltip(font, this.action), mouseX, mouseY);
 			}
 		}
 	}
@@ -321,7 +321,7 @@ class ConfigOptionList extends ContainerObjectSelectionList<ConfigOptionList.Row
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 			graphics.text(ConfigOptionList.this.minecraft.font, this.text, this.getContentX() + 2, this.getY() + 5, this.color, true);
 		}
 	}

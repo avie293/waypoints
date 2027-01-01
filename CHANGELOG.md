@@ -2,22 +2,11 @@
 
 ## Unreleased
 
-## 3.1.1+26.4 - 2026-12-21
+## 3.1.1+26.3 - 2027-01-01
 
 |         | Fabric | NeoForge |
 |---------|--------|----------|
-| 26.4.1  | Yes    | Yes      |
-| 26.4    | Yes    | Yes      |
-
-### Fixed
-- Fixed waypoints being drawn over the hotbar, chat, titles, the action bar and the rest of the HUD, they are now drawn behind it
-
-## 3.1.0+26.4 - 2026-12-18
-
-|         | Fabric | NeoForge |
-|---------|--------|----------|
-| 26.4.1  | Yes    | Yes      |
-| 26.4    | Yes    | Yes      |
+| 26.3    | Yes    | No       |
 
 ### Added
 - Added an export and import of the waypoints of all worlds and servers to move them to another instance, found under "Import & Export" in the settings
@@ -27,20 +16,9 @@
 - Redesigned the settings screen with the sections on the left and their settings on the right
 - Moved the settings file to `config/avies-waypoints.json`, existing settings are kept
 - The result of importing waypoints from Xaero's Minimap with the button is now shown in the settings screen instead of the chat
-- NeoForge 26.4.0.6-beta or newer is now required
 
 ### Fixed
-- Fixed the mod not loading on NeoForge 26.4.0.6-beta and newer
-
-## 3.0.0 - 2026-12-10
-
-|         | Fabric | NeoForge |
-|---------|--------|----------|
-| 26.4    | Yes    | Yes      |
-
-### Changed
-- Updated to Minecraft 26.4
-- TabbyLib 3.0.0 or newer is now required
+- Fixed waypoints being drawn over the hotbar, chat, titles, the action bar and the rest of the HUD, they are now drawn behind it
 
 ## 2.0.0 - 2026-11-14
 

@@ -22,8 +22,9 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
+        # Only Fabric, the NeoForge project is still on 26.4 and does not compile with the 26.3 code
         # gradle.properties points to the JDK on the dev machine, use the one installed above instead
-        run: ./gradlew build -Dorg.gradle.java.home="$JAVA_HOME"
+        run: ./gradlew :fabric:build -Dorg.gradle.java.home="$JAVA_HOME"
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

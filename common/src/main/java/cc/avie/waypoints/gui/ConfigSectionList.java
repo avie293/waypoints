@@ -87,7 +87,7 @@ class ConfigSectionList extends ObjectSelectionList<ConfigSectionList.Entry> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 			Font font = ConfigSectionList.this.minecraft.font;
 			int x = this.getX() + 6;
 			int right = this.getX() + this.getWidth() - 2;
